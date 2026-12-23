@@ -21,6 +21,7 @@
 - **Hazır seçkiler:** Yılbaşı gecesi, ilk buluşma, Michelin yıldızlılar, Vedat Milor'un önerdikleri, gizli cevherler ve fazlası.
 - **Yürüyerek lezzet rotası:** "Kahve, pizza, dondurma" gibi birbirine yakın üç durak bulur ve rotayı Google Haritalar'da açar.
 - **Harita ve filtreler:** İlçe, yemek, mekan türü, amaç, bütçe ve rozete göre süzersin. Bütçesi bilinmeyenleri dahil edip etmemek sana kalır.
+- **Türkçe ve İngilizce:** Sağ üstteki TR / EN düğmesiyle dil değişir. İngilizce sayfanın kendi adresi var: `?dil=en`.
 - **Listem:** Beğendiğin mekanları kaydeder, hepsini haritada birlikte açarsın.
 
 ## Kör Pusula nasıl oynanır?
@@ -86,6 +87,8 @@ Sonra tarayıcıda `http://localhost:8000` adresini aç. `main` dalına gönderi
 | `MENU` | Yazıya dökülmüş menüler |
 | `PC` | Övülen ve Şikayet satırları |
 | `BG` | Bütçe seviyeleri: 1 uygun, 2 orta, 3 premium, 4 özel gece. Listede olmayanın bütçesi bilinmiyor |
+| `BE` | Yorumdan ya da menüden tahmin edilen bütçe seviyeleri |
+| `ED`, `ER`, `EC` | İngilizce sözlük, kalıplar ve Google kategorileri. Sözlükte olmayan metin Türkçe kalır |
 | `SK` | Hazır seçkiler |
 | `RT` | Lezzet rotası türleri |
 | `KB` | Kör Pusula'nın başlangıç noktaları |
