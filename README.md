@@ -19,7 +19,7 @@
 - **Kör Pusula:** Site sana bir mekan seçer ama adını söylemez.
 - **Bu akşam nereye?** Kiminle, hangi semtte ve ne yemek istediğini seçersin, üç mekan önerir.
 - **Hazır seçkiler:** Yılbaşı gecesi, ilk buluşma, Michelin yıldızlılar, Vedat Milor'un önerdikleri, gizli cevherler ve fazlası.
-- **Yürüyerek lezzet rotası:** "Kahve, pizza, dondurma" gibi birbirine yakın üç durak bulur ve rotayı Google Haritalar'da açar.
+- **Yürüyerek lezzet rotası:** "Kahve, pizza, dondurma" gibi birbirine yakın 3, 4 ya da 5 durak bulur ve rotayı Google Haritalar'da açar.
 - **Harita ve filtreler:** İlçe, yemek, mekan türü, amaç, bütçe ve rozete göre süzersin. Bütçesi bilinmeyenleri dahil edip etmemek sana kalır.
 - **Türkçe ve İngilizce:** Sağ üstteki TR / EN düğmesiyle dil değişir. İngilizce sayfanın kendi adresi var: `?dil=en`.
 - **Listem:** Beğendiğin mekanları kaydeder, hepsini haritada birlikte açarsın.
