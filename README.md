@@ -46,8 +46,8 @@ Kadıköy, Caddebostan ve Suadiye, Ataşehir, Beşiktaş, Karaköy, Taksim ve Be
 | Vedat Milor önerileri | Gurman Atlas |
 | Puan ve yorum sayısı | Google Haritalar, Aralık 2026 |
 | Yemek ve amaç etiketleri | yemek.com, Oggusto, Time Out ve Yummy Istanbul listeleri, Google Haritalar aramaları |
-| Övülen ve Şikayet satırları | Google yorumlarından özet, şimdilik 130 mekanda |
-| Bütçe seviyesi | Google fiyat seviyesi, Michelin simgeleri ve menüler, şimdilik 144 mekanda |
+| Övülen ve Şikayet satırları | Google yorumlarından özet, şimdilik 210 mekanda |
+| Bütçe seviyesi | Google fiyat seviyesi, Michelin simgeleri ve menüler, şimdilik 217 mekanda |
 | Mahalle sınırları | © OpenStreetMap katkıcıları (ODbL) |
 
 Ayrıntılı kaynak notu sitenin en altındaki **Kaynaklar ve notlar** bölümünde.
