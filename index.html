@@ -69,6 +69,19 @@ details.mn{margin-top:8px;border-top:1px solid var(--line);padding-top:4px}detai
 .note{font-size:14px;color:var(--mute);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
 .empty{color:var(--mute)}
 .brand>div{margin:0}
+.ik{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none;width:44px;height:44px}
+.sg .ik{width:34px;height:34px;opacity:.95}
+.list{gap:16px}.v{background:light-dark(#fff,#171d25);padding:0;border:2px solid light-dark(#d9dde2,#2d3540);border-radius:14px;overflow:hidden}.v.on{border-color:var(--ink)}
+.vh{max-width:none;margin:0;border:0;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:14px}.vh div{margin:0;max-width:none}.vt{flex:1}
+.vh h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:22px;line-height:1.15;margin:0;overflow-wrap:anywhere}.vh p{color:#fff;font-size:14px;max-width:none;margin:3px 0 0}.vf{margin-inline-start:8px;font-weight:700}
+.vp{text-align:end;flex:none}.vp b{display:block;font-size:30px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}.vp span{display:block;font-size:13px;line-height:1.35;white-space:nowrap}
+.vb{padding:14px 16px 10px}.v .vb p{margin:0 0 10px;font-size:15px;color:var(--ink)}.v .vb .tags{margin:0 0 12px}.v .tag{font-weight:600;border-radius:6px;padding:3px 9px}.tag.gm{background:#00703f}
+.vbar{display:flex;justify-content:space-between;height:8px;border-radius:4px;overflow:hidden;background:light-dark(#dfe3e8,#38414d);margin-bottom:5px}.vbar i{background:#00875a}.vbar u{background:#d3302a}.v .vo p{font-size:14px;margin-bottom:12px}
+.pc{margin:0 0 12px;font-size:15px}.pc div{display:block;margin:0 0 6px;padding:8px 12px;border-radius:8px}.pc dt{width:auto;font-size:13px}.pa{background:light-dark(#e4f5ec,#12322a)}.pb{background:light-dark(#fdeae8,#3d1d1c)}
+.vd{margin:0 0 12px;font-size:15px}.vd div{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--line)}.vd dt{flex:none;width:78px;color:var(--mute)}.vd dd{margin:0}
+.va{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:8px}.v .va a{margin:0;font-size:15px;color:var(--ink);line-height:44px}.va button.la,.v .va a.vg{margin:0;min-height:44px;line-height:1.2;padding:0 18px;border-radius:22px;border:2px solid var(--ink);font-size:15px;font-weight:600;display:inline-flex;align-items:center;text-decoration:none}.va button.la{background:var(--ink);color:var(--bg)}.va button.la[aria-pressed=true]{background:#00703f;border-color:#00703f;color:#fff}
+.v .one{margin:0 0 12px;font-size:15px}.v details.ks summary{font-weight:600;font-size:14px;color:var(--mute)}
+@media(max-width:420px){.vh{gap:10px;padding:12px}.vh .ik{width:34px;height:34px}.vh h3{font-size:20px}.vp b{font-size:26px}}
 .kp{background:#ff6a4d;color:#14171c;border-radius:18px;padding:24px;margin-bottom:20px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px 36px;align-items:center}
 .kp h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:clamp(34px,6vw,52px);line-height:1.03;margin:0 0 8px}.kp p{margin:0 0 12px}
 .kc{width:100%;max-width:270px;justify-self:center}#kn2{transform-origin:100px 100px;transform-box:view-box;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
@@ -179,9 +192,28 @@ const any=(set,f)=>!set.size||[...set].some(f);
 const okR=p=>any(S.ro,k=>okR1(p,k));
 const ok=p=>p.open&&(!GZ||gzHit(p))&&any(S.il,k=>p.ilce===k)&&any(S.ye,k=>p.ye.includes(k))&&any(S.tu,k=>p.tur.includes(k))&&any(S.ve,k=>p.ves.includes(k))&&okR(p)&&(!qq||p.q.includes(qq));
 const gm=(n,a)=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(n+", "+a);
-const gLine=g=>{const [p,n,iy,ko]=g;const ps=`<span class="gp">${p.toLocaleString("tr-TR",{minimumFractionDigits:1})} ★</span> Google · ${fmt(n)} yorum`;if(iy==null)return `<p class="gl">${ps} · <span class="empty">yorum dağılımı okunamadı</span></p>`;return `<p class="gl">${ps} · <span class="ok">${fmt(iy)} iyi</span> / <span class="bad">${fmt(ko)} kötü</span> · <span class="rt">%${Math.round(iy/n*100)} iyi yorum</span></p>`};
 const mHtml=p=>{const m=MENU[p.ad];let b;if(!m)b=`<p>Bu mekanın menüsünü henüz bulamadım.</p><p><a href="${gm(p.gad,p.adres)}">Google Haritalar'da fotoğraflara bak</a></p>`;else b=(m.t?`<p>${esc(m.t)}</p>`:"")+(m.b||[]).map(([h,it])=>(h?`<p class="mh">${esc(h)}</p>`:"")+`<ul class="mi">${it.map(x=>`<li><span>${esc(x[0])}</span>${x[1]?`<span class="pr">${esc(x[1])}</span>`:""}</li>`).join("")}</ul>`).join("")+(m.n?`<p>${esc(m.n)}</p>`:"")+(m.u?`<p><a href="${esc(m.u)}">${esc(m.ul||"Tam menü (mekanın sitesi)")}</a></p>`:"");return `<details class="mn" data-m="${esc(p.ad)}"${OM.has(p.ad)?" open":""}><summary>Menü</summary><div class="mb">${b}</div></details>`};
-const tagH=p=>(p.mich?`<span class="tag ${p.mich}">${MN[p.mich]}</span>`:"")+(p.mg?`<span class="tag mg">Michelin Yeşil Yıldız</span>`:"")+(p.gm?`<span class="tag gm">${esc(p.gm)}</span>`:"")+(p.vm?'<span class="tag vmt">Vedat Milor önerisi</span>':"")+p.ves.map(t=>`<span class="tag ves">${VL[t]}</span>`).join("")+p.tur.map(t=>`<span class="tag">${TL[t]}</span>`).join("")+(p.mutfak&&!/restoran/i.test(p.mutfak)?`<span class="tag">${esc(p.mutfak)}</span>`:"")+(p.fiyat&&p.fiyat.length<6?`<span class="tag">${esc(p.fiyat)}</span>`:"")+p.ye.filter(t=>!(t==="kahve"&&p.tur.includes("kafe"))&&!(t==="kokteyl"&&p.tur.includes("bar"))).map(t=>`<span class="tag yt">${YL[t]}</span>`).join("")+(p.durum==="gecici"?'<span class="tag dur">Google: geçici olarak kapalı</span>':"");
+/* yemek türüne göre renk ve çizim: [renk, svg içeriği] */
+const IK={
+burger:["#9a4a00",'<path d="M9 21c0-8 7-12 15-12s15 4 15 12zM7 27h34M10 33h28v1a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z"/>'],
+pizza:["#a83218",'<path d="M24 42L7 13c11-6 23-6 34 0zM11 19c8-4 18-4 26 0M20 25h.1M28 25h.1M24 32h.1"/>'],
+sushi:["#14597a",'<path d="M7 29c0-9 7-14 17-14s17 5 17 14zM7 29v5a4 4 0 0 0 4 4h26a4 4 0 0 0 4-4v-5M18 17l-5 11M27 16l-5 12M36 19l-4 9"/>'],
+balik:["#14597a",'<path d="M5 24c7-11 20-13 29 0-9 13-22 11-29 0zM34 24l9-8v16zM13 22h.1"/>'],
+kebap:["#8a2c1a",'<path d="M3 24h42M11 17h6v14h-6zM21 14h6v20h-6zM31 17h6v14h-6z"/>'],
+pide:["#84470f",'<path d="M4 24c8-15 32-15 40 0-8 15-32 15-40 0zM12 24c6-7 18-7 24 0-6 7-18 7-24 0z"/>'],
+meze:["#0b5a55",'<path d="M9 8h12l-1 32H10zM27 8h12l-1 32H28zM9.500 21h11M27.500 21h11"/>'],
+kokteyl:["#56378c",'<path d="M8 11h32L24 28zM24 28v12M15 41h18M31 11l4-7"/>'],
+asya:["#85254a",'<path d="M6 24h36c0 9-8 16-18 16S6 33 6 24zM15 24L33 6M23 24L40 10"/>'],
+italyan:["#28603a",'<path d="M16 6v10a8 8 0 0 0 16 0V6M24 6v36"/>'],
+kahvalti:["#735600",'<path d="M24 7c10-2 18 6 17 16s-7 18-17 18S7 35 7 25 14 9 24 7z"/><circle cx="24" cy="24" r="7"/>'],
+sandvic:["#6a5517",'<path d="M5 18l19-10 19 10-19 10zM5 25l19 10 19-10M5 32l19 10 19-10"/>'],
+dondurma:["#93305f",'<path d="M13 22a11 11 0 1 1 22 0M11 22h26L24 44z"/>'],
+tatli:["#93305f",'<path d="M6 25l29-13c4 3 7 7 7 13zM6 25v14h36V25M6 32h36"/>'],
+kahve:["#6b4022",'<path d="M9 18h26v10a11 11 0 0 1-11 11h-4A11 11 0 0 1 9 28zM35 20h3a5 5 0 0 1 0 10h-4M17 6v6M26 6v6M7 44h30"/>'],
+diger:["#14324a",'<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="9"/>']};
+const IKS=[["burger"],["pizza"],["sushi"],["kebap","iskender","kofte"],["pide","lahmacun"],["balik"],["asya"],["italyan"],["meze"],["et"],["kahvalti"],["sandvic"],["dondurma"],["tatli"],["kokteyl","sarap"],["kahve"]];
+const ikOf=p=>p.tur[0]==="meyhane"?"meze":p.tur[0]==="bar"?"kokteyl":p.tur[0]==="kafe"&&p.ye.includes("dondurma")?"dondurma":p.tur[0]==="kafe"&&p.ye.includes("kahve")?"kahve":(k=>k?(k[0]==="et"?"kebap":k[0]):"diger")(IKS.find(k=>k.some(y=>p.ye.includes(y))));
+const ikS=k=>`<svg class="ik" viewBox="0 0 48 48" aria-hidden="true">${IK[k][1]}</svg>`;
 /* övgü, şikayet, "one" listesinde yerini aldığı satır */
 const PC={
 "Hayalperest":["Sabit fiyatlı mezeler, rakını kendin götürebilmek, aralıklı masalı arka bahçe","Meze çeşidini sınırlı bulan olmuş",[0,1,2]],
@@ -228,7 +260,13 @@ const PC={
 "Salt Fried Chicken Kadıköy":["Tavuk burger, kızarmış tavuk tabağı ve Eyes on You burger","Kapıda sıra oluyor",[0,1]]
 };
 const pcH=p=>{const c=PC[p.ad];return c?`<dl class="pc">${c[0]?`<div class="pa"><dt>Övülen</dt><dd>${esc(c[0])}</dd></div>`:""}${c[1]?`<div class="pb"><dt>Şikayet</dt><dd>${esc(c[1])}</dd></div>`:""}</dl>`:""};
-const card=p=>{const pc=PC[p.ad],oneL=pc&&pc[2]?p.one.filter((x,i)=>!pc[2].includes(i)):p.one;const id="p"+p.i;return `<article class="v${sel===p.i?" on":""}" data-i="${p.i}" id="c${id}">${MENU[p.ad]?"":`<p class="nomenu">⚠ Menü bilgisi yok</p>`}<h3>${esc(p.ad)}</h3><div class="tags">${tagH(p)}</div><p class="adr">${esc(p.adres)}${p.adres.includes(p.mah)?"":" · "+esc(p.mah)}</p>${p.vm?`<p class="vmn"><b>Vedat Milor:</b> ${esc(p.vm)}</p>`:""}${p.note?`<p>${esc(p.note)}</p>`:""}${gLine(p.g)}${pcH(p)}${p.oz&&!pc?`<p class="oz">${esc(p.oz)}</p>`:""}${oneL.length?`<ul class="one">${oneL.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${p.fiyat&&p.fiyat.length>=6?`<p>${esc(p.fiyat)}</p>`:(!p.fiyat?`<p class="nofi">Fiyat bilgisi yok</p>`:"")}<p style="margin-top:6px">${(()=>{const on=LS.has(lk(p));return `<button type="button" class="la" data-k="${esc(lk(p))}" aria-pressed="${on}">${on?"✓ Listemde":"+ Listeye ekle"}</button>`})()}<a href="${gm(p.gad,p.adres)}">Google Haritalar'da aç</a>${p.web?`<a href="${esc(p.web)}">Web sitesi</a>`:""}${p.mu?`<a href="${esc(p.mu)}">Michelin sayfası</a>`:""}</p>${mHtml(p)}${p.src.length?`<ul class="src">${p.src.map(k=>{const [n,dt,u]=KS[k];return `<li>${u?`<a href="${esc(u)}">${esc(n)}</a>`:esc(n)}${dt?" · "+esc(dt):""}</li>`}).join("")}</ul>`:""}</article>`};
+const card=p=>{
+ const pc=PC[p.ad],one=pc&&pc[2]?p.one.filter((x,i)=>!pc[2].includes(i)):p.one,k=ikOf(p),[pu,n,iy,ko]=p.g,on=LS.has(lk(p)),km=p.fiyat&&p.fiyat.length<6?p.fiyat:"";
+ const cins=p.mutfak&&!/restoran/i.test(p.mutfak)?p.mutfak:p.tur.map(t=>TL[t]).join(" ve ");
+ const roz=(p.mich?`<span class="tag ${p.mich}">${MN[p.mich]}</span>`:"")+(p.mg?'<span class="tag mg">Michelin Yeşil Yıldız</span>':"")+(p.gm?`<span class="tag gm">${esc(p.gm)}</span>`:"")+(p.durum==="gecici"?'<span class="tag dur">Google: geçici olarak kapalı</span>':"");
+ const ye=p.ye.filter(t=>!(t==="kahve"&&p.tur.includes("kafe"))&&!(t==="burger"&&(p.ye.includes("etburger")||p.ye.includes("tavukburger")))).map(t=>YL[t]).join(", ");
+ const yz=iy==null?null:Math.round(iy/n*100),kz=iy==null?0:Math.round(ko/n*100);
+ return `<article class="v${sel===p.i?" on":""}" data-i="${p.i}" id="cp${p.i}"><header class="vh" style="background:${IK[k][0]}">${ikS(k)}<div class="vt"><h3>${esc(p.ad)}</h3><p>${esc(cins)}, ${esc(p.mah)}${km?`<b class="vf">${esc(km)}</b>`:""}</p></div><div class="vp"><b>${pu.toLocaleString("tr-TR",{minimumFractionDigits:1})}</b><span>Google puanı</span><span>${fmt(n)} yorum</span></div></header><div class="vb">${roz?`<div class="tags">${roz}</div>`:""}${yz==null?"":`<div class="vo"><div class="vbar" aria-hidden="true"><i style="width:${yz}%"></i><u style="width:${kz}%"></u></div><p><b>%${yz}</b> iyi yorum, <b>%${kz}</b> kötü yorum</p></div>`}${pcH(p)}${p.vm?`<p class="vmn"><b>Vedat Milor:</b> ${esc(p.vm)}</p>`:""}${p.oz&&!pc?`<p>${esc(p.oz)}</p>`:""}${one.length?`<ul class="one">${one.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${p.note?`<p>${esc(p.note)}</p>`:""}<dl class="vd">${ye?`<div><dt>Yemek</dt><dd>${esc(ye)}</dd></div>`:""}${p.ves.length?`<div><dt>Şunun için</dt><dd>${esc(p.ves.map(t=>VL[t]).join(", "))}</dd></div>`:""}${p.fiyat&&!km?`<div><dt>Fiyat</dt><dd>${esc(p.fiyat)}</dd></div>`:""}<div><dt>Adres</dt><dd>${esc(p.adres)}</dd></div></dl><div class="va"><button type="button" class="la" data-k="${esc(lk(p))}" aria-pressed="${on}">${on?"Listemde":"Listeye ekle"}</button><a class="vg" href="${gm(p.gad,p.adres)}">Haritada aç</a>${p.web?`<a href="${esc(p.web)}">Web sitesi</a>`:""}${p.mu?`<a href="${esc(p.mu)}">Michelin sayfası</a>`:""}</div>${MENU[p.ad]?mHtml(p):""}${p.src.length?`<details class="mn ks"><summary>Kaynaklar</summary><ul class="src">${p.src.map(k=>{const [a,dt,u]=KS[k];return `<li>${u?`<a href="${esc(u)}">${esc(a)}</a>`:esc(a)}${dt?", "+esc(dt):""}</li>`}).join("")}</ul></details>`:""}</div></article>`};
 /* ---- map ---- */
 let BM,LO0,LO1,LA0,LA1,Wd,Hd,kx,kmPx,MINW,vb;
 const px=p=>(p.lon-LO0)/(LO1-LO0)*Wd,py=p=>(LA1-p.lat)/(LA1-LA0)*Hd;
@@ -349,9 +387,10 @@ const SK=[
  {t:"Pizza turu",c:"#7a4a1e",ye:["pizza"]},
  {t:"Kahvaltı keyfi",c:"#5c4a00",ye:["kahvalti"]}
 ];
+const SKI={"Yılbaşı gecesi":"kokteyl","Gizli cevherler":"diger","İlk buluşma":"kahve","Michelin yıldızlılar":"italyan","Makul fiyata Michelin: Bib Gourmand":"asya","Vedat Milor'un önerdikleri":"kebap","Romantik akşam":"balik","Meyhane gecesi":"meze","Doğum günü":"tatli","Pizza turu":"pizza","Kahvaltı keyfi":"kahvalti"};
 const skHit=(p,o)=>p.open&&(!o.gz||gzHit(p))&&(!o.ye||o.ye.some(k=>p.ye.includes(k)))&&(!o.tu||o.tu.some(k=>p.tur.includes(k)))&&(!o.ve||o.ve.some(k=>p.ves.includes(k)))&&(!o.ro||o.ro.some(k=>okR1(p,k)));
 const skL=SK.filter(o=>!o.son||new Date()<o.son).map(o=>({...o,n:P.filter(p=>skHit(p,o)).length})).filter(o=>o.n>0).slice(0,10);
-$("sg").innerHTML=skL.map((o,i)=>`<button type="button" data-s="${i}" aria-pressed="false" style="background:${o.c}"><b>${esc(o.t)}</b><span>${o.n} mekan${o.a?"<br>"+esc(o.a):""}</span></button>`).join("");
+$("sg").innerHTML=skL.map((o,i)=>`<button type="button" data-s="${i}" aria-pressed="false" style="background:${o.c}">${ikS(SKI[o.t]||"diger")}<b>${esc(o.t)}</b><span>${o.n} mekan${o.a?"<br>"+esc(o.a):""}</span></button>`).join("");
 function syncF(){
  for(const [id,k] of FB)$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",ALLK.has(b.dataset.k)?!S[k].size:S[k].has(b.dataset.k)));
  const on=FB.flatMap(([,k,arr])=>arr.filter(x=>S[k].has(x[0])).map(x=>x[1]));
