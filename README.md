@@ -10,6 +10,10 @@
 |:---:|:---:|:---:|
 | <img src="docs/kor-pusula.png" width="240" alt="Kör Pusula ekranı: pusula ve üç ipucu"> | <img src="docs/lezzet-rotasi.png" width="240" alt="Üç duraklı yürüyüş rotası"> | <img src="docs/mekan-karti.png" width="240" alt="Rozet, puan, övgü ve şikayet bilgisi olan mekan kartı"> |
 
+**Bilgisayarda:** İstanbul haritası açılışı kaplar, pusulanın iğnesi fareyi takip eder.
+
+<img src="docs/web.png" alt="Bilgisayar görünümü: İstanbul haritası, Kör Pusula paneli ve büyük pusula">
+
 ## Neler yapabilirsin?
 
 - **Kör Pusula:** Site sana bir mekan seçer ama adını söylemez.
@@ -61,7 +65,9 @@ Ayrıntılı kaynak notu sitenin en altındaki **Kaynaklar ve notlar** bölümü
 
 ## Geliştirme
 
-Her şey tek dosyada: [`index.html`](index.html). Derleme adımı ya da dış kütüphane yok, düz HTML, CSS ve JavaScript.
+Sayfanın kodu ve verisi tek dosyada: [`index.html`](index.html). Derleme adımı yok, düz HTML, CSS ve JavaScript.
+
+Tek ek kütüphane [GSAP](https://gsap.com) (`vendor/`). Lezzet rotasının kaydırdıkça çizilmesi ve açılış haritasının yaklaşması için kullanılır. Yalnızca geniş ekranda yüklenir, hareketi azaltmayı seçenlerde yüklenmez. GSAP kendi [lisansına](https://gsap.com/standard-license) tabidir.
 
 ```bash
 git clone https://github.com/ferhatmetin34/mekan-pusulasi.git
