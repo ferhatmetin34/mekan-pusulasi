@@ -20,7 +20,7 @@
 - **Bu akşam nereye?** Kiminle, hangi semtte ve ne yemek istediğini seçersin, üç mekan önerir.
 - **Hazır seçkiler:** Yılbaşı gecesi, ilk buluşma, Michelin yıldızlılar, Vedat Milor'un önerdikleri, gizli cevherler ve fazlası.
 - **Yürüyerek lezzet rotası:** "Kahve, pizza, dondurma" gibi birbirine yakın üç durak bulur ve rotayı Google Haritalar'da açar.
-- **Harita ve filtreler:** İlçe, yemek, mekan türü, amaç ve rozete göre süzersin.
+- **Harita ve filtreler:** İlçe, yemek, mekan türü, amaç, bütçe ve rozete göre süzersin. Bütçesi bilinmeyenleri dahil edip etmemek sana kalır.
 - **Listem:** Beğendiğin mekanları kaydeder, hepsini haritada birlikte açarsın.
 
 ## Kör Pusula nasıl oynanır?
@@ -45,7 +45,8 @@ Kadıköy, Caddebostan ve Suadiye, Ataşehir, Beşiktaş, Karaköy, Taksim ve Be
 | Vedat Milor önerileri | Gurman Atlas |
 | Puan ve yorum sayısı | Google Haritalar, Aralık 2026 |
 | Yemek ve amaç etiketleri | yemek.com, Oggusto, Time Out ve Yummy Istanbul listeleri, Google Haritalar aramaları |
-| Övülen ve Şikayet satırları | Google yorumlarından özet, şimdilik 42 mekanda |
+| Övülen ve Şikayet satırları | Google yorumlarından özet, şimdilik 130 mekanda |
+| Bütçe seviyesi | Google fiyat seviyesi, Michelin simgeleri ve menüler, şimdilik 144 mekanda |
 | Mahalle sınırları | © OpenStreetMap katkıcıları (ODbL) |
 
 Ayrıntılı kaynak notu sitenin en altındaki **Kaynaklar ve notlar** bölümünde.
@@ -84,6 +85,7 @@ Sonra tarayıcıda `http://localhost:8000` adresini aç. `main` dalına gönderi
 | `P` | Mekan listesi |
 | `MENU` | Yazıya dökülmüş menüler |
 | `PC` | Övülen ve Şikayet satırları |
+| `BG` | Bütçe seviyeleri: 1 uygun, 2 orta, 3 premium, 4 özel gece. Listede olmayanın bütçesi bilinmiyor |
 | `SK` | Hazır seçkiler |
 | `RT` | Lezzet rotası türleri |
 | `KB` | Kör Pusula'nın başlangıç noktaları |
