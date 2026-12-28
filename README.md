@@ -23,6 +23,7 @@
 - **Harita ve filtreler:** İlçe, yemek, mekan türü, amaç, bütçe ve rozete göre süzersin. Bütçesi bilinmeyenleri dahil edip etmemek sana kalır.
 - **Türkçe ve İngilizce:** Sağ üstteki TR / EN düğmesiyle dil değişir. İngilizce sayfanın kendi adresi var: `?dil=en`.
 - **Listem:** Beğendiğin mekanları kaydeder, hepsini haritada birlikte açarsın.
+- **Listemi paylaş:** Listeni bir bağlantıyla paylaşırsın. Liste bağlantının içinde taşınır, sunucu gerekmez. Bağlantıyı açan kişi listeyi görür, isterse kendi listesine ekler; kendi listesi kendiliğinden değişmez.
 
 ## Kör Pusula nasıl oynanır?
 
